@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Data KK</title>
+  <style>
+    :root { --green:#176b45; --green2:#229a63; --ink:#17231d; --line:#dce6df; --soft:#f4f7f5; }
+    * { box-sizing:border-box; } body { margin:0; font-family:Inter,Segoe UI,sans-serif; color:var(--ink); background:#eef3f0; }
+    .topbar { height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 24px; background:var(--green); color:white; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:750; }.brandmark { width:34px;height:34px;border-radius:8px;background:white;color:var(--green);display:grid;place-items:center;}
+    .topbar a { color:white;text-decoration:none;font-size:13px; }
+    .login-page { min-height:100vh; display:grid; place-items:center; background:linear-gradient(135deg,#eaf3ed,#dceae3); }
+    .login-card { width:min(390px,calc(100vw - 32px)); background:white;padding:32px;border-radius:16px;box-shadow:0 16px 50px #1a523326;}
+    .login-card h1 { margin:0 0 8px;font-size:24px}.login-card p { margin:0 0 22px;color:#66756d}.login-card label {display:block;font-size:13px;font-weight:700;margin:12px 0 6px}.login-card input {width:100%;padding:12px;border:1px solid var(--line);border-radius:8px}.login-card button {width:100%;margin-top:18px;}
+    .shell { height:calc(100vh - 64px); display:grid; grid-template-columns:minmax(300px,40%) 1fr; }
+    .preview-pane { background:#1f2924; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+    .preview-toolbar { height:48px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;color:white;border-bottom:1px solid #ffffff18;}
+    .preview-list { flex:1;display:flex;overflow:auto;align-items:flex-start;gap:12px;padding:18px; }
+    .preview-card { flex:0 0 100%;height:calc(100% - 36px);display:grid;place-items:center;overflow:hidden;background:#151b18;border-radius:8px;}
+    .preview-card img { max-width:100%;max-height:100%;transition:transform .15s;transform-origin:center; }
+    .editor-pane { min-width:0;background:white;display:flex;flex-direction:column; }
+    .controls { padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+    button,select { height:38px;border:1px solid var(--line);border-radius:8px;padding:0 13px;background:white;color:var(--ink);font-weight:700;cursor:pointer;}
+    button.primary { border-color:var(--green);background:var(--green);color:white}.button-success {border-color:#16804f;background:#16804f;color:white}
+    input[type=file] { max-width:240px}.table-wrap {flex:1;overflow:auto}.data-table {border-collapse:separate;border-spacing:0;font-size:12px;min-width:1800px;}
+    .data-table th {position:sticky;top:0;z-index:2;min-width:150px;height:42px;padding:8px 10px;background:#edf4ef;border-right:1px solid #d2ded6;border-bottom:1px solid #bfcfc5;text-align:left;}
+    .data-table td {border-right:1px solid #edf1ee;border-bottom:1px solid #edf1ee;padding:0;min-width:150px;height:38px;}
+    .data-table td:first-child,.data-table th:first-child {position:sticky;left:0;z-index:3;min-width:48px;width:48px;text-align:center}
+    .data-table td:first-child {background:white}.data-table th:first-child {z-index:4}
+    .data-table td.invalid {background:#fff1f1}.data-table input {width:100%;height:37px;border:0;padding:7px 8px;outline:none;background:transparent}.data-table input:focus {box-shadow:inset 0 0 0 2px var(--green2);background:#f6fff9}
+    .statusbar {height:38px;padding:8px 18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#607066}.error {color:#c13737}
+    .spinner {display:none}.spinner.show {display:inline}
+  </style>
+</head>
+<body>
+{% if login %}
+  <main class="login-page">
+    <form class="login-card" method="post">
+      <div class="brandmark" style="margin-bottom:14px">KK</div>
+      <h1>Portal Data KK</h1>
+      <p>Masuk sebagai operator</p>
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+      <label>Username</label><input name="username" autocomplete="username" required>
+      <label>Password</label><input name="password" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit">Masuk</button>
+    </form>
+  </main>
+{% else %}
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">KK</div><span>Portal Data Kartu Keluarga</span></div>
+    <a href="/logout">Keluar</a>
+  </header>
+  <main class="shell">
+    <section class="preview-pane">
+      <div class="preview-toolbar"><strong>Pratinjau KK</strong><div><button id="zoomOut" type="button">−</button> <button id="zoomIn" type="button">+</button></div></div>
+      <div class="preview-list" id="previewList"><div class="preview-card" style="color:#92a098">Unggah 1–3 foto KK</div></div>
+    </section>
+    <section class="editor-pane">
+      <div class="controls">
+        <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,.webp" multiple>
+        <select id="modeSelect" title="Mode ekstraksi"><option value="local">OCR Lokal</option><option value="ai">AI</option></select>
+        <select id="providerSelect" title="Provider AI"><option value="gemini">Gemini</option><option value="claude">Claude</option><option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option></select>
+        <button id="processBtn" class="primary" type="button">Ekstrak Data</button>
+        <button id="copyBtn" type="button">Salin TSV</button>
+        <button id="exportBtn" class="button-success" type="button">Ekspor XLSX</button>
+        <span class="spinner" id="spinner">Memproses…</span>
+      </div>
+      <div class="table-wrap"><table class="data-table" id="dataTable"><tbody></tbody></table></div>
+      <div class="statusbar"><span id="statusText">Belum ada data</span><span id="errorCount">0 baris bermasalah</span></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+{% endif %}
+</body>
+</html>
