@@ -1,0 +1,810 @@
+﻿
+LineNumber Line                                                                                                        
+---------- ----                                                                                                        
+        15 var VID=(function(){                                                                                        
+        34 var FP=(function(){try{                                                                                     
+        51 var KUNCI=(function(){try{var u=new URLSearchParams(location.search).get('kunci');if(u){localStorage.setI...
+        55 var REFBY=(function(){try{                                                                                  
+        61 var TOKA=(function(){try{var t=localStorage.getItem('adminTok')||'';var exp=Number(t.split('.')[0]);retur...
+        82   fetch('/api/coba?cfg=1&tok='+encodeURIComponent(TOKA)+'&kunci='+encodeURIComponent(KUNCI))                
+       110 var SID='s'+Math.random().toString(36).slice(2,10);                                                         
+       118    · sendBeacon dulu; bila ditolak → fetch(keepalive) sebagai cadangan */                                   
+       119 var T_Q=[], T_T=null;                                                                                       
+       120 var T_PENTING={ok:1,gen:1,unduhw:1,unduhp:1,berkasok:1,formatkop:1,gklaim:1,gklaimok:1,gverif:1,ggoogle:1...
+       121 function tKirim(){                                                                                          
+       127     if(!ok){ try{ fetch('/api/track',{method:'POST',headers:{'Content-Type':'text/plain'},body:body,keepa...
+       130 function trk(ev,m){                                                                                         
+       163 var SUMBER=(function(){try{                                                                                 
+       196   function sekali(ev,m,kunci){ if(sudah[kunci])return; sudah[kunci]=1; trk(ev,m); }                         
+       219   function periksaDalam(){                                                                                  
+       245   function periksaKolom(){                                                                                  
+       288 var TERSEDIA=[];                                                                                            
+       289 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}                     
+       292 function lkJodohHtml(Lk,tbl){var J=Lk&&Lk.jodoh;if(!J||!(J.kiri||[]).length||(J.kanan||[]).length!==J.kir...
+       297 function lkEsaiHtml(Lk){var E=(Lk&&Lk.esai)||[];if(!E.length)return '';                                     
+       299 function lkJodohKunci(Lk){var J=Lk&&Lk.jodoh;return J&&(J.kunci||[]).length?J.kunci.map(function(k,i){ret...
+       304 function adaPanca(d){return (Array.isArray(d&&d.pancaCinta)?d.pancaCinta:[]).some(function(w){              
+       309 var NAMA_CINTA=['Cinta Allah dan Rasul-Nya','Cinta Ilmu','Cinta Lingkungan','Cinta Diri dan Sesama','Cint...
+       310 function wujudCinta(w){return typeof w==='string'?w:(w&&w.wujud||'');}                                      
+       311 function insersiHtml(d){if(!adaPanca(d))return '';                                                          
+       313 function low(s){return String(s||'').toLowerCase().replace(/\s+/g,' ').trim()}                              
+       315 function isiJenjang(){                                                                                      
+       318   function op(j,st,label,sel,pfx,yys,lg){                                                                   
+       385 var INTI=[['PAUD',' PAUD'],['TK',' TK'],['RA',' RA'],['SD',' SD'],['MI',' MI'],['SMP',' SMP'],['MTs',' MT...
+       386 function isiInti(){                                                                                         
+       392 function pilihInti(){                                                                                       
+       428 function gayaNama(nama,dasar){                                                                              
+       433 function ukuranJudul(teks,dasar){                                                                           
+       441 function labelStatus(t,j){                                                                                  
+       451 var KE_SLB={TK:'TKLB',SD:'SDLB',SMP:'SMPLB',SMA:'SMALB'};                                                   
+       452 var KE_PAKET={SD:'Paket A',SMP:'Paket B',SMA:'Paket C'};                                                    
+       470 var KE_MADRASAH={TK:'RA',SD:'MI',SMP:'MTs',SMA:'MA',SMK:'MAK',RA:'TK',MI:'SD',MTs:'SMP',MA:'SMA',MAK:'SMK'};
+       471 var IKON_JENJANG={RA:'\uD83D\uDD4C',MI:'\uD83D\uDD4C',MTs:'\uD83D\uDD4C',MA:'\uD83D\uDD4C',MAK:'\uD83D\uD...
+       473 function keJenjangLain(v){                                                                                  
+       487 function cabangDari(o){return ((o.getAttribute('data-st')||'s')==='n')?'n':'s';}                            
+       488 function pilihCabang(){                                                                                     
+       494 function gambarChips(){                                                                                     
+       545 function pilihStatus(v){                                                                                    
+       552 function terapkanStatus(){                                                                                  
+       557 function sinkronDua(){                                                                                      
+       569 function stSek(){var o=$('fJenjang').selectedOptions[0];return o?(o.getAttribute('data-st')||'s'):'s';}     
+       570 function pilihJenjang(j,st,pfk){                                                                            
+       578 function awalanSek(){                                                                                       
+       589 function isMuh(){return stSek()==='m' || stSek()==='a' || /muhammadiyah|aisyiyah/i.test($('fSekolah').val...
+       596 function mapelIsmuba(mapel,mad){                                                                            
+       600 function isIT(){var o=$('fJenjang').selectedOptions[0];return !!(o&&/^(TKIT|SDIT|SMPIT|SMAIT|SMKIT)$/.tes...
+       602 function isSLB(j){return /^(TKLB|SDLB|SMPLB|SMALB)$/.test(j||'');}                                          
+       603 var HAMBATAN=['Tunanetra','Tunarungu','Tunagrahita','Tunadaksa','Autis'];                                   
+       604 var PKH_PETA={Tunanetra:'Orientasi dan Mobilitas',Tunarungu:'Pengembangan Komunikasi, Persepsi Bunyi, dan...
+       605 var PKH_SEMUA=Object.keys(PKH_PETA).map(function(k){return PKH_PETA[k];});                                  
+       606 function gambarHambatan(){                                                                                  
+       621 function pilihHambatan(v){window._hambatan=v;trk('hambatan',{v:v});gambarHambatan();isiMapel();}            
+       622 function isNU(){var o=$('fJenjang').selectedOptions[0];                                                     
+       625 function isiMapel(){                                                                                        
+       713 var AW_NEGERI=/^\s*(MTSN|MAN|MIN|SDN|SMPN|SMAN|SMKN)\b[\s.\-]+/i;   // MAN 2 → Negeri 2                     
+       714 var AW_SWASTA=/^\s*(MAS|MIS)\b[\s.\-]+/i;                           // MIS …  → Swasta …                    
+       715 var AW_POLOS=/^\s*(MAKN|MAK|TKIT|SDIT|SMPIT|SMAIT|SMKIT|PKBM|SPNF|SKB|SDLB|SMPLB|SMALB|TKLB|SLB|MTS|MTs|S...
+       716 var _sekLen=0,_muhSebelum=false;                                                                            
+       717 function aturKunciSek(){                                                                                    
+       723 function sanitasiSekolah(){                                                                                 
+       765 function kotaSek(){                                                                                         
+       770 function sekolahLengkap(){                                                                                  
+       782 var RIWAYAT=(function(){try{return JSON.parse(localStorage.getItem('cobaRiwayat')||'[]')||[];}catch(e){re...
+       783 function simpanRiwayat(o){                                                                                  
+       795 function tampilTombolRiwayat(){                                                                             
+       800 function waktuSingkat(t){                                                                                   
+       804 function togglRiwayat(){                                                                                    
+       818 function bukaRiwayat(i){                                                                                    
+       835 function hapusRiwayat(){                                                                                    
+       846 function menitJP(j){j=(j||'').toUpperCase();                                                                
+       856 function jpPilih(){var s=$('fJP'),raw=s?s.value:'2';if(raw==='3,2')return raw;var v=parseInt(raw,10);retu...
+       859 function jabatanGuru(label,mapel){var m=String(mapel||'').trim();if(!m)return label;return /^(guru|tutor)...
+       860 var PERT_GRATIS=2;                                                                                          
+       861 function pertPilih(){var paket=!!window._punyaPaket||window._akunAdmin===true,dflt=paket?3:PERT_GRATIS;va...
+       862 function plusPilih(){return !!(window._punyaPaket&&$('fPlus')&&$('fPlus').checked);}                        
+       863 function pilihPlus(el){var c=$('plusChoice');if(c)c.classList.toggle('on',!!(el&&el.checked));              
+       872 function centangPlusBawaan(){                                                                               
+       878 function aturPertemuanTier(){                                                                               
+       900 var TA_MUNDUR=5;                                                                                            
+       901 function daftarTA(){                                                                                        
+       908 function madBorangTA(){var j=$('fJenjang');return !!j&&/^(RA|MI|MTs|MA|MAK)$/i.test(j.value||'');}          
+       909 function taBolehMad(t){return +String(t).split('/')[0]>=2022;}                                              
+       910 function premiumTA(){return window._punyaPaket===true||window._akunAdmin===true;}                           
+       913 function taPilih(){                                                                                         
+       921 function tahunTtdPilih(p){                                                                                  
+       943 function aturanTA(p){                                                                                       
+       996 function catatanTA(){                                                                                       
+      1007 function aturTATier(){                                                                                      
+      1021 function pilihTA(el){                                                                                       
+      1031 function modelPilihK(){return window._modelK||'';}                                                          
+      1037 function modelBolehPilih(){                                                                                 
+      1045 var BK_MAKS=8,BK_CONTOH=['mis. Pengertian & ciri-ciri','mis. Jenis-jenisnya','mis. Contoh di sekitar kita...
+      1046 function bkPoinMentah(){return [].map.call(document.querySelectorAll('#bkDaftar input'),function(i){retur...
+      1047 function bkRapi(s){return String(s||'').replace(/[<>{}"\\`]/g,' ').replace(/^\s*(?:[-*•·–—]+|\(?[0-9]{1,2...
+      1050 var BK_GRATIS=3;                                                                                            
+      1051 function bkPaket(){return window._punyaPaket===true||window._akunAdmin===true;}                             
+      1052 function bkBatas(){return bkPaket()?BK_MAKS:BK_GRATIS;}                                                     
+      1053 function isiBukuK(){                                                                                        
+      1059 function isiBukuQ(){var l=isiBukuK();return l.length?'&isi='+encodeURIComponent(l.join('|')):'';}           
+      1062 function catatanK(){return (($('fCatatan')||{}).value||'').replace(/\s+/g,' ').trim().slice(0,200);}        
+      1063 function catatanQ(){var c=catatanK();return c?'&catatan='+encodeURIComponent(c):'';}                        
+      1064 function bkBaris(nilai){                                                                                    
+      1082 function bkTempel(inp,teks){                                                                                
+      1094 function pilihIsiMateri(m){                                                                                 
+      1105 function bukaIsiBuku(){pilihIsiMateri('buku');}                                                             
+      1106 function tambahPoinBuku(){var li=bkBaris('');if(li)li.querySelector('input').focus();segarIsiBuku();}       
+      1107 function kosongkanIsiBuku(){var ol=$('bkDaftar');if(ol)ol.innerHTML='';pilihIsiMateri('');}                 
+      1108 function pasangIsiBuku(list){                                                                               
+      1117 function bkSaranPert(n){return Math.max(1,Math.min(8,Math.ceil(n/2)));}                                     
+      1118 function bkPakaiSaran(n){var b=document.querySelector('#pchips button[data-p="'+n+'"]');if(b)pilihPert(n,...
+      1119 function segarIsiBuku(){                                                                                    
+      1144 function bkMateriBerubah(){                                                                                 
+      1157 var INFO_MODEL={                                                                                            
+      1165 function tampilInfoModel(k){                                                                                
+      1171 function pilihModel(k,btn){                                                                                 
+      1186 function dimensiPilihK(){return (window._dimK||[]).length>=2?window._dimK.join(','):'';}                    
+      1187 function segarDimensiChips(){                                                                               
+      1195 function pilihDimensi(k,btn){                                                                               
+      1207 function aturModelTier(){                                                                                   
+      1224 var NAMA_MODEL_K={pbl:/problem[\s-]*based|\bpbl\b/i,pjbl:/project[\s-]*based|\bpjbl\b/i,discovery:/discov...
+      1225 function cekModelHasil(j){                                                                                  
+      1234 function pilihPert(n,btn){                                                                                  
+      1243 var PERTEMUAN=3;                       // jumlah pertemuan baku per modul (sama dengan lib/resep.js)        
+      1244 function alokasiTeks(j,jp,pert){                                                                            
+      1252 function menitTahapan(j,jp){                                                                                
+      1262 function jpDari(alokasi){var m=String(alokasi||'').match(/(\d+)\s*JP\s*[×x]/i);return m?parseInt(m[1],10)...
+      1264 function normKeg(d){                                                                                        
+      1272 function menitDok(d,jenjang,no){var mn=d&&d.menit;if(Array.isArray(mn))return mn[(no||0)%mn.length];retur...
+      1274 function teksMurid(n){n=parseInt(n,10);if(!(n>=1&&n<=60))return '';if(n<6)return n+' murid';var k=Math.ce...
+      1275 function barisMurid(p){var t=teksMurid(p&&p.murid);return t?'<tr><td class="l">Jumlah Murid</td><td>'+t+'...
+      1276 function barisBuku(p){return p&&p.bukuSiswa?'<tr><td class="l">Buku Siswa</td><td>'+esc(p.bukuSiswa)+'</t...
+      1277 function alokasiPert(mn){return 'total '+mn.total+' menit · awal '+mn.awal+' · inti '+mn.inti+' · penutup...
+      1279 var TAHAPAN=[                                                                                               
+      1302 var PPP_K=[['Beriman, Bertakwa kepada Tuhan YME, dan Berakhlak Mulia',/iman|takwa|akhlak/],['Berkebinekaa...
+      1304 function profilPancasilaK(d){                                                                               
+      1310 function langkahGabungK(k,kunci){var out=[];kunci.forEach(function(key){var v=k&&k[key];                    
+      1312 function tahap2022K(k,mn){                                                                                  
+      1319 function isiTahap(k,kunci){                                                                                 
+      1340 function dimensiDaftarHtml(d){                                                                              
+      1347 function dimensiElemenHtml(d){                                                                              
+      1358 function tabelKegW(brs){                                                                                    
+      1372 function pitaAlurHtml(mn,f22){                                                                              
+      1377 function tabelKeg(k,mn){                                                                                    
+      1385 function tampilJP(){var h=$('jpHint'),pola=jpPilih();if(h)h.textContent=(pola==='3,2'?'✓ Jadwal 5 JP/ming...
+      1387 function bebasMateri(){var s=$('fMateri');return !!(s&&s.value==='__lain__');}                              
+      1394 var KATA_DOKUMEN_K=['rpp','rpm','rencana','pelaksanaan','modul','perangkat','lkpd','atp','prota','promes'...
+      1395 function namaDokumenK(k){var kata=k.replace(/[’']/g,'').split(/[^a-z0-9à-ÿ]+/).filter(Boolean);             
+      1398 function judulCacatK(judul){                                                                                
+      1421 function contohMateriK(){var s=$('fMateri');if(!s)return [];                                                
+      1424 function contohTeksK(contoh,satu){var c=[];(contoh||[]).forEach(function(x){var t=String(x==null?'':x).re...
+      1426 function pesanJudulK(a,contoh){                                                                             
+      1434 function materiPilih(){                                                                                     
+      1445 function babPilih(){var b=babSub();return (b&&(SUB.k==='u'||SUB.k==='ketik'))?b.judul:'';}                  
+      1450 var SUB={bab:'',k:'',i:-1};                                                                                 
+      1451 function babSub(){                                                                                          
+      1457 function isiSubbab(){                                                                                       
+      1475 function catatSub(b){                                                                                       
+      1484 function pilihSub(v){                                                                                       
+      1493 function ketikSubLain(){var nt=$('subNote');if(nt&&nt._pindah){nt._pindah=false;nt.hidden=true;}try{tampi...
+      1497 function cekSubLain(){                                                                                      
+      1511 function pindahSubLain(){                                                                                   
+      1525 function bebasMapel(){var s=$('fMapel');return !!(s&&s.value==='__lain__');}                                
+      1526 function mapelPilih(){return bebasMapel()?(($('fMapelLain')||{}).value||'').trim():(($('fMapel')||{}).val...
+      1527 function cekMapelLain(){                                                                                    
+      1534 function pulihMapel(m){                                                                                     
+      1540 function pulihMateri(m,bab){                                                                                
+      1580 function bukuDaftar(j,m,kls,daftar){                                                                        
+      1597 var MAPEL_GURU_KELAS=['Matematika','Bahasa Indonesia','IPAS','Pendidikan Pancasila','Pendidikan Agama Isl...
+      1598 function pilihMateri(){                                                                                     
+      1617 function infoMateriBuku(){                                                                                  
+      1629 function cekMateriLain(){                                                                                   
+      1655 var _kamusMateri=null;                                                                                      
+      1656 var RAPI_KATA=/[A-Za-zÀ-ÿ0-9'’]+(?:-[A-Za-zÀ-ÿ0-9'’]+)*/g;                                                  
+      1657 function kamusMateri(){                                                                                     
+      1661   (function jalan(o){                                                                                       
+      1684 function jarakKata(a,b,maks){                                                                               
+      1701 var RAPI_AKHIRAN=['ku','mu','nya','an','kan','i','lah','kah'];                                              
+      1702 function betulkanKata(k){                                                                                   
+      1718 function kapitalAwal(w){return w.charAt(0).toUpperCase()+w.slice(1);}                                       
+      1719 function rapikanMateri(s){                                                                                  
+      1757 function tampilRapiMateri(asli){                                                                            
+      1767 function rapikanInputMateri(){                                                                              
+      1778 function periksaEjaanMateri(r,asli){                                                                        
+      1785   var janji=fetch(url).then(function(x){return x.json();}).then(function(j){                                
+      1798 function batalRapiMateri(){                                                                                 
+      1805 function ketikMateriLain(){                                                                                 
+      1810 function tampilKopPrev(){                                                                                   
+      1820 function materiSetahun(j,m,kls){                                                                            
+      1848 function perKelasMateri(j,m,kls){                                                                           
+      1854 function semesterMateri(j,m,kls,mt){                                                                        
+      1864 function bukuTersedia(j,m,kls){try{return (window.bukuUntuk&&m&&m!=='__lain__')?(window.bukuUntuk(j,m,kls...
+      1865 function bukuPilih(){var g=$('grpBuku'),s=$('fBuku');return (g&&!g.hidden&&s&&s.value)||'';}                
+      1868 function aturBuku(j,m,kls){                                                                                 
+      1879 function pilihBuku(){                                                                                       
+      1887 function materiAktif(j,m,kls){                                                                              
+      1894 function babTambahan(j,m,kls){                                                                              
+      1901 function setahunBuku(p){                                                                                    
+      1908 function isiMateri(){                                                                                       
+      2009 function muatTersedia(){                                                                                    
+      2011   fetch('/api/modul?listmateri=1&jenjang='+encodeURIComponent(j)+'&mapel='+encodeURIComponent(m))           
+      2029 function layarTahapan(p){                                                                                   
+      2074 var _layarIv=null,_layarInfoIv=null,_layarN=0,_layarI=-1,_layarInfoI=0;                                     
+      2075 var LAYAR_INFO=[                                                                                            
+      2082 var LAYAR_INFO_SEMUA=LAYAR_INFO.slice();                                                                    
+      2086 function aturLayarInfo(p){                                                                                  
+      2096 function layarInfoTampil(i){                                                                                
+      2100 function layarInfoMulai(){clearInterval(_layarInfoIv);layarInfoTampil(0);_layarInfoIv=setInterval(functio...
+      2101 function layarBuka(nama,p,pesan){                                                                           
+      2118 function layarMaju(){                                                                                       
+      2131 var _layarP=null,_layarMulaiT=0,_layarE=0,_judulAsli='';                                                    
+      2133 function layarPerkiraan(n){return 35+22*(Number(n)||3);}                                                    
+      2134 function fmtSisa(d){                                                                                        
+      2143 function sampulLayar(p,nama){                                                                               
+      2164 var GAYA_LAYAR=[['ceria','Ceria'],['klasik','Klasik'],['gelombang','Gelombang'],['minimal','Minimalis'],[...
+      2165 function gambarSampulLayar(){                                                                               
+      2172 /* sama dengan gantiGaya, tetapi TIDAK merender ulang modul lama di belakang                                
+      2174 function gayaLayar(g){                                                                                      
+      2181 function layarTambahan(nama,p){                                                                             
+      2198 function layarBobot(){var w=[];for(var i=0;i<_layarN;i++)w.push(i===2?10:(i===3||i===4)?2:1);return w;}     
+      2199 function layarDetak(){                                                                                      
+      2218 function layarLangkahMulai(){                                                                               
+      2230 function layarKabarSelesai(sukses){                                                                         
+      2240 function layarTutup(sukses,lanjut){                                                                         
+      2252 function mulai(){                                                                                           
+      2330   fetch('/api/coba?jenjang='+encodeURIComponent(p.jenjang)+'&mapel='+encodeURIComponent(p.mapel)+'&kelas=...
+      2373      fetch('/api/coba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({je...
+      2401 function formatCooldown(ms){var s=Math.max(0,Math.ceil((ms-Date.now())/1000)),h=Math.floor(s/3600),m=Math...
+      2402 function kunciBorangCooldown(aktif){                                                                        
+      2432 function pantauLambat(tahap,ambang,pesan){                                                                  
+      2442 function jejakJeda(dari){                                                                                   
+      2452 function hargaTermurahPerModul(){                                                                           
+      2460 function hargaMasuk(){                                                                                      
+      2472 function tanggaHarga(){                                                                                     
+      2491 var URUT_TETAP='a35';                                                                                       
+      2492 var URUT_AB=(function(){                                                                                    
+      2503 function urutanPaket(){return URUT_AB==='a75'?[3,1,6]:[1,3,6];}                                             
+      2529 var KILAT_AKTIF=false;                                                                                      
+      2530 function borangHash(s){                                                                                     
+      2536 var BORANG_AB=(function(){                                                                                  
+      2549 var BORANG_JENDELA=30*864e5;                                                                                
+      2550 function borangDaftar(){                                                                                    
+      2555 function borangUb(){                                                                                        
+      2569 var TAWARAN_TUMPUK=true;                                                                                    
+      2570 var TAWAR_MODE=(function(){                                                                                 
+      2574 function aturUrutanKartu(){                                                                                 
+      2599 function lanjutTanpaMenunggu(){                                                                             
+      2603 function tampilCooldown(until,sisa){                                                                        
+      2627   clearInterval(window._cooldownJam);function tick(){var f=formatCooldown(window._cooldownUntil).split(' ...
+      2630 function tampilCooldownTersimpan(){                                                                         
+      2648 function tungguPerpus(p,nama,batas){                                                                        
+      2650     fetch('/api/coba?jenjang='+encodeURIComponent(p.jenjang)+'&mapel='+encodeURIComponent(p.mapel)+'&kela...
+      2681 function kurangIsian(){                                                                                     
+      2727 function tandaiKurang(daftar){                                                                              
+      2739 var WAJIB_TOTAL=8;                                                                                          
+      2740 function sinkronLabelGo(){                                                                                  
+      2757 var LANJUT_SUSUN='yuliantoLanjutSusun';                                                                     
+      2758 function kuotaPaketHabis(){                                                                                 
+      2762 function aturKuotaMeter(){                                                                                  
+      2782 function kuotaHabisSaatSusun(p,j){                                                                          
+      2791 function bukaTambahKuota(dari,p){                                                                           
+      2823 function pilihTambahKuota(n,diam){                                                                          
+      2830 function tutupTambahKuota(keLama){                                                                          
+      2835 function bayarTambahKuota(){                                                                                
+      2851 function lanjutSusunSesudahBayar(){                                                                         
+      2864       fetch('/api/akun',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({o...
+      2893 function tampilLanjutSusun(st,tambah,sisa,p){                                                               
+      2905 function labelGo(){                                                                                         
+      2915 function gagal(t){                                                                                          
+      2949 var SUSUN_ULANG_MAKS=1,RAMAI_MAKS=2;                                                                        
+      2950 function kunciSusun(p){return [p.jenjang,p.mapel,p.kelas,p.materi,p.pert].join('|');}                       
+      2952 function hakBeda(j){                                                                                        
+      2956 function segarkanHakAkun(){                                                                                 
+      2958   return fetch('/api/akun',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify...
+      2965 function modulVersiGratis(){                                                                                
+      2974 function susunLengkap(n){                                                                                   
+      2990 function pitaVersiGratis(){                                                                                 
+      3004 function bukaBedaGratis(btn){                                                                               
+      3011 function versiLengkapPaket(){                                                                               
+      3018 function bannerLengkap(){                                                                                   
+      3029 function teksTakBerkurang(){return punyaPaketAktif()?'Kuota paket Anda tidak berkurang.':'Jatah gratis An...
+      3032 function tolakJudul(pesan){                                                                                 
+      3042 function tampilPemeliharaan(pesan,dariSusun){                                                               
+      3056   try{fetch('/api/coba?mesin=1').then(function(r){return r.json();}).then(function(j){if(j&&j.pemeliharaa...
+      3058 function gagalSusun(t,mentok,jenis,p){                                                                      
+      3087 var _kewalahan={};                                                                                          
+      3088 function kunciKewalahan(p){return p?[p.jenjang,p.mapel,p.kelas,p.materi].join('|').toLowerCase():'';}       
+      3089 function pilihPaketKewalahan(n){                                                                            
+      3094 function bayarKewalahan(){                                                                                  
+      3099 function materiLainKewalahan(){                                                                             
+      3105 function cobaUlangKewalahan(){                                                                              
+      3109 function tampilKewalahan(p,ulang){                                                                          
+      3133 function kartuGagal(html){                                                                                  
+      3141 function tawarGagal(jenis){                                                                                 
+      3150 function bayarBatas(){var n=window._paketKewalahan||3;try{trk('cta',{k:'bataspaket',paket:n});}catch(e){}...
+      3151 function bayarGagal(){try{trk('cta',{k:'gagalpaket'});}catch(e){}bayarPaket(1);}                            
+      3152 function tampilGagalSusun(t,jenis,p){                                                                       
+      3212 function tampilRamai(detik){                                                                                
+      3227 function susunLagi(){try{trk('cta',{k:'susunlagi'});}catch(e){}clearInterval(window._ramaiT);window._susu...
+      3228 function susunPertemuan(n){                                                                                 
+      3236 function bisaTanyaBot(){try{return !!(window.ChatAdmin&&GAKUN&&GAKUN.email&&GAKUN.tok&&!ADMIN_MODUL&&suda...
+      3237 function bantuanAdmin(){                                                                                    
+      3246 function keForm(){                                                                                          
+      3252 function aturBarForm(){                                                                                     
+      3271 function barIsiKlik(){try{trk('cta',{k:'barisi'});}catch(e){}var b=$('btnGo');if(b&&!b.disabled)b.click()...
+      3288 function kembaliForm(){                                                                                     
+      3297 function temaMapel(mapel,jenjang){                                                                          
+      3312 function warnaJenjang(j,mad){                                                                               
+      3322 function sampulSVG(gaya,P){                                                                                 
+      3398 var GAYA_ADA=['klasik','gelombang','minimal','merahputih','ceria','geometri'];                              
+      3400 var GAYA_TANPA_FOTO={merahputih:1,ceria:1,geometri:1};                                                      
+      3403 var GAYA_AWAL='ceria';                                                                                      
+      3406 var GAYA=(function(){try{var u=new URLSearchParams(location.search).get('tema');if(GAYA_ADA.indexOf(u)>=0...
+      3407 function sinkronGaya(){var bs=document.querySelectorAll('#gayasel button');for(var i=0;i<bs.length;i++){b...
+      3408 function gantiGaya(x){GAYA=x;try{localStorage.setItem('cobaGaya',x);}catch(e){}                             
+      3416 function tahunAjar(){var t=new Date(),y=t.getFullYear();var a=(t.getMonth()>=6)?y:y-1;return a+'/'+(a+1);}  
+      3421 function tautanyulianto(){var u=window._urlModul||'';return (u&&!window._punyaPaket&&/^https:\/\/www\.yul...
+      3424 function halaman(inner,no,materi,cls){return '<div class="kertas'+(cls?' '+cls:'')+'"><div class="dok">'+...
+      3425 function halamanKunci(kop,no,materi,n){                                                                     
+      3451 function halamanKunciB(kop,n){                                                                              
+      3479 function geserAktif(){return varianHasil()==='geser';}                                                      
+      3482 function modeGulir(){                                                                                       
+      3486 function gulirAktif(){return document.body.classList.contains('lembar-gulir');}                             
+      3491 function varianHasil(){                                                                                     
+      3495 function geserLembar(){                                                                                     
+      3500 function geserKini(){                                                                                       
+      3513 function xLembar(lem,el){                                                                                   
+      3517 function geserKe(el,halus){                                                                                 
+      3534 function geserLangkah(d){                                                                                   
+      3541 function geserTanda(){                                                                                      
+      3572 function petunjukGeser(tampil,paham){                                                                       
+      3581 function sinkronGsCepat(penuh){                                                                             
+      3589 function kunciModulGeser(){var p=window._pRender||{};return [p.jenjang,p.mapel,p.kelas,p.semester,p.mater...
+      3590 function pasangGeser(){                                                                                     
+      3638 var GESER_BACA_SAMPUL=3000,GESER_DURASI=1400;                                                               
+      3644 function geserPelan(lem,x,ms,selesai){                                                                      
+      3652   function langkah(t){                                                                                      
+      3676 function jadwalGeserOtomatis(){                                                                             
+      3705 function qrPaketPng(){                                                                                      
+      3711 var QR_PAKET_SVG='';                                                                                        
+      3712 function pasangTawaranWm(){                                                                                 
+      3770 function pasangPenawaranGeser(){                                                                            
+      3818 function isiPenawaranGeser(d,p,nP,murah){                                                                   
+      3863 function halamanLampiranPlus(d,p){                                                                          
+      3879 function kipasLampiran(d,p){                                                                                
+      3886 function keLembarPenawaran(dari){                                                                           
+      3892 function bukaPaketDariHasil(dari,n){                                                                        
+      3897 function tocLompat(i){                                                                                      
+      3904 function aturHalInd(){                                                                                      
+      3914 function halIndLompat(){                                                                                    
+      3921 var _hiT=null;                                                                                              
+      3934 function pembeliMasuk(){                                                                                    
+      3939 function bukaLangsungPembeli(dari){                                                                         
+      3953 function bukaSheet(dari){                                                                                   
+      3972 function tutupSheet(){                                                                                      
+      3980 function keGerbang(){bukaSheet('tombol');}                                                                  
+      3984 var HARGA_PAKET={1:35000,3:75000,6:120000};                                                                 
+      3985 var HARGA_SOAL=14000;   // add-on Soal PTS/PAS untuk Paket 10 — samakan dengan HARGA_SOAL_SEMESTER di api...
+      3988 var HARGA_CORET={1:45000,3:99000,6:150000};                                                                 
+      3994 var TESTI_PUAS=[                                                                                            
+      4003 function setTagihan(n,amt,x){x=x||{};try{localStorage.setItem('yuliantoTagihan',JSON.stringify({pk:n,amt:...
+      4004 function bacaTagihan(){try{var t=JSON.parse(localStorage.getItem('yuliantoTagihan')||'null');if(!t||!t.pk...
+      4005 function hapusTagihan(){                                                                                    
+      4015 var CHIP_SARAN=['Materi kurang lengkap','Bahasa terlalu sulit','Kegiatan kurang pas','Format/tata letak',...
+      4016 var _saranChip='';                                                                                          
+      4017 function saranLipat(){                                                                                      
+      4025 function bukaSaran(){                                                                                       
+      4054 function kunciNilai(){                                                                                      
+      4058 function pasangNilai(penuh){                                                                                
+      4072 function kirimNilai(v){                                                                                     
+      4086 function pilihChipSaran(btn){                                                                               
+      4095 function kirimSaran(btn){                                                                                   
+      4100   function ge(t){if(err){err.style.display='block';err.textContent=t;}}                                     
+      4107   fetch('/api/coba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({        
+      4117 function rbH(n){return 'Rp'+Math.round(n/1000)+'rb';}                                                       
+      4118 function rpH(n){return 'Rp'+Number(n).toLocaleString('id-ID');}                                             
+      4119 function satuanPaket(n){return HARGA_PAKET[n]/(n*10);}                                                      
+      4123 function hargaPerMateri(harga,jumlahMateri,jatah){                                                          
+      4130 function paketTermurah(){                                                                                   
+      4139 function isiHargaKartu(){                                                                                   
+      4169 function rincianKartu(p){                                                                                   
+      4172 var _paketPilih=3;   // bawaan: paket tengah — bukan yang termahal                                          
+      4176 var _paketDipilih=false,_siapBayarPk=0;   // guru sudah mengetuk kartu paket sendiri?                       
+      4178 function bayarTerpilih(dari){                                                                               
+      4189 function lembarPilihCepat(dari,jalur){                                                                      
+      4228 function paketBelumDipilih(){                                                                               
+      4235 function aturBarPaket(){                                                                                    
+      4247 function barPdf(on){var k=$('barKunci');if(k)k.classList.toggle('dua',!!on);}                               
+      4248 function pulihkanBarUnduh(){                                                                                
+      4267 function aturTombolWordKunci(){                                                                             
+      4288 var ISI_PAKET={6:'60 kali membuat modul',3:'30 kali membuat modul',1:'10 kali membuat modul'};              
+      4292 function pilihPaket(n,diam){                                                                                
+      4307 function bayarPaket(n,pilihan){                                                                             
+      4362 function mintaEmailBayar(n,pilihan){                                                                        
+      4398 function yakinLalu(n,soal,lewati,lanjut){                                                                   
+      4406 function mintaWA(lanjut){                                                                                   
+      4431 function dArab(x){return String(x).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.charAt(+c);});}            
+      4434 function halQuran(haf){                                                                                     
+      4438   function buka(pertama){                                                                                   
+      4442   function tutup(){if(cur)pages.push(cur);cur='';pakai=0;}                                                  
+      4466 function halMutabaah(haf,materi){                                                                           
+      4494 function diStandalone(){return PasangPWA.standalone();}                                                     
+      4495 function masukAkunPasang(){return !!(window.GAKUN&&GAKUN.email&&GAKUN.tok);}                                
+      4498 function jalurBeliModul(){                                                                                  
+      4506 function tampilPasang(){                                                                                    
+      4528 function hariIni(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}           
+      4529 function bolehChipPasang(){                                                                                 
+      4542 function chipPasang(){                                                                                      
+      4557 function tutupChipPasang(sengaja){                                                                          
+      4563 function pasangDariChip(){                                                                                  
+      4574 var ADMIN_MODUL=(function(){try{                                                                            
+      4581 var GAKUN=(function(){                                                                                      
+      4636 function sinkronPunyaAkun(){                                                                                
+      4645 function pulang(asal){                                                                                      
+      4653 var GKLAIM=(function(){try{return JSON.parse(localStorage.getItem('gKlaim')||'null');}catch(e){return nul...
+      4655 function simpanAkun(){sinkronPunyaAkun();if(ADMIN_MODUL)return;try{localStorage.setItem('gAkun',JSON.stri...
+      4664 var PDOK=(function(){try{return JSON.parse(localStorage.getItem('gProfilDok')||'null')||{};}catch(e){retu...
+      4665 function simpanPdokLokal(){try{localStorage.setItem('gProfilDok',JSON.stringify(PDOK));}catch(e){}}         
+      4675   fetch('/api/coba?pdok=1&email='+encodeURIComponent(GAKUN.email)+'&gtok='+encodeURIComponent(GAKUN.tok))   
+      4695 var BATAS_NAMA=80;                                                                                          
+      4696 function _potongNama(x,n){return (x||'').replace(/[^A-Za-z0-9-]+/g,'').replace(/^-+|-+$/g,'').slice(0,n||...
+      4697 function namaBerkas(awalan,bagian,ext){                                                                     
+      4702 function tandaiPaket(){                                                                                     
+      4774 function sinkronTeksPaketAktif(){                                                                           
+      4792 function sinkronTeksModeAdmin(){                                                                            
+      4810 function bukaOtomatisMember(){                                                                              
+      4853 function tandaiBukaOto(jalan){                                                                              
+      4871 function garisTtd(v){v=(v||'').trim();return v?esc(v):'……………………………';}                                       
+      4872 function nipTtd(v){v=(v||'').trim();return 'NIP. '+(v?esc(v):'……………………………');}                               
+      4873 function bukaBlokTtd(){                                                                                     
+      4879 var _ttdTunda=null;                                                                                         
+      4880 function simpanTtdDok(){                                                                                    
+      4889     fetch('/api/akun',{method:'POST',headers:{'Content-Type':'application/json'},                           
+      4902 function klaimSesuai(j,p){                                                                                  
+      4917 function klaimCocok(p){return !!(GKLAIM&&GKLAIM.dok&&GKLAIM.p&&low(GKLAIM.p.materi)===low(p.materi)&&low(...
+      4918 function gErr(t){var e=$('gErr');if(e)e.innerHTML=t||'';var k=$('kEmailInfo');if(k&&window._kilatAktif&&!...
+      4929 function kartuJatahHabis(x,materi){                                                                         
+      4945 function panelDuaJalan(materi){                                                                             
+      4952 function bukaDuaCaraDariSheet(){                                                                            
+      4975 function gPernahKlaimGratis(){                                                                              
+      4979 function gPemilikPaket(){                                                                                   
+      4984 function gGantiAkun(){                                                                                      
+      4999 function gGantiAkunBatal(){                                                                                 
+      5006 function gGantiAkunLanjut(){                                                                                
+      5019 function gAkunLama(){                                                                                       
+      5025 function gAkunKembali(){                                                                                    
+      5042 function kartuKembar(materi){                                                                               
+      5065 function ringkasPaket(){                                                                                    
+      5074 function kembarPaket(){                                                                                     
+      5082 function kembarBantuan(){                                                                                   
+      5087 function gPost(body){return fetch('/api/coba',{method:'POST',headers:{'Content-Type':'application/json'},...
+      5107 function punyaPaketAktif(){                                                                                 
+      5111 var GT3_GRATIS=' Buka & unduh <b>GRATIS</b> — PDF + Word, semuanya atas nama <b>{N}</b> (versi gratis). M...
+      5112 var GT3_PAKET=' <b>Paket Anda aktif</b> — PDF + Word <b>tanpa watermark</b>, semuanya atas nama <b>{N}</b...
+      5113 var GFOOT_GRATIS=' 100% gratis — tanpa biaya tersembunyi; email hanya untuk membuka modul.';                
+      5114 var GFOOT_PAKET=' Termasuk dalam paket yang sudah Anda bayar — tidak ada biaya tambahan.';                  
+      5115 var GWAOK_GRATIS=' Nomor valid — diperlukan untuk mengunduh file gratis';                                   
+      5116 var GWAOK_PAKET=' Nomor valid — diperlukan untuk mengunduh berkasnya';                                      
+      5117 var LBLK_GRATIS=' Unduh Modul Saya<span style="display:block;font-size:11px;font-weight:700;opacity:.85">...
+      5118 var LBLK_PAKET=' Unduh Modul Saya<span style="display:block;font-size:11px;font-weight:700;opacity:.85">(...
+      5119 function kartuAjakHtml(d,nama){                                                                             
+      5130 function sinkronGerbangPaket(){                                                                             
+      5168 function sudahTerisiHtml(nama){                                                                             
+      5183 function gerbangHtml(d,nama,haf){                                                                           
+      5228 function gWaCek(el){                                                                                        
+      5234 function waSah(v){                                                                                          
+      5246 function sambungLink(jenis){                                                                                
+      5262 function bukaDiChrome(jenis){                                                                               
+      5297 var WA_WAJIB_UNDUH=false;                                                                                   
+      5298 function pastikanWaUnduh(lanjut){                                                                           
+      5330 var _gsiSiap=false,_gcid=null;                                                                              
+      5334 function diWebview(){return /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|TikTok|MicroMessenger/i.test(navigat...
+      5335 function gInitGoogle(wid,bid){                                                                              
+      5355   fetch('/api/coba?cfg=1').then(function(r){return r.json()}).then(function(c){                             
+      5363 function gBukaEmailLain(){                                                                                  
+      5368 function gGoogleCb(resp){                                                                                   
+      5384 function gKirimKode(){                                                                                      
+      5400 function lblUnduhKini(){ return punyaPaketAktif()?LBLK_PAKET:LBLK_GRATIS; }                                 
+      5401 function gMasukEmail(){                                                                                     
+      5409 function gVerif(){                                                                                          
+      5424 function gTombolSiap(){                                                                                     
+      5433 function gSegarkanGerbang(){                                                                                
+      5438 function gJalankanKlaim(){                                                                                  
+      5536 function gPostBatas(body,ms){                                                                               
+      5540   var minta=fetch('/api/coba',Object.assign({method:'POST',headers:{'Content-Type':'application/json'},bo...
+      5543 function gBukaGagal(k,selesai,alasan){                                                                      
+      5565 function gBukaMilik(k,selesai){                                                                             
+      5605 function gbrModul(d){                                                                                       
+      5620 function infoGambar(d){                                                                                     
+      5627 function gbrHtml(M,k,opsi){                                                                                 
+      5632 function kunciLkpdHtml(GM){                                                                                 
+      5642 function opsiHtml(op,tegak){                                                                                
+      5648 function langkahGbrHtml(GM,k,x){                                                                            
+      5659 function soalGbrHtml(GM,k,op){                                                                              
+      5666 function halamanPenuh(d,kop,mad,tanpaKunci,info){                                                           
+      5838 function hitungKata(d){                                                                                     
+      5840   (function jelajah(x){                                                                                     
+      5868 function pratinjauLampiran(d,kop,mad){                                                                      
+      5911 var _duCache={};                                                                                            
+      5912 function _dataUrl(img,maksPx,jpg){                                                                          
+      5945 function fotoSampul(){                                                                                      
+      6012 function kopInstansi(){                                                                                     
+      6025 function kopGenerator(){                                                                                    
+      6038 function kopAlamat(){                                                                                       
+      6046 function aturTombolKopI(){                                                                                  
+      6056 function ubahInstansiKop(){                                                                                 
+      6068 function _kopDoc(p){                                                                                        
+      6076 function _rujukanTeks(p,mad,slb,kes){                                                                       
+      6083 function _logoDocx(){                                                                                       
+      6087 function bolehUnduhModul(){                                                                                 
+      6109 function pastikanPaketUnduh(lanjut,btn){                                                                    
+      6126   fetch('/api/akun',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'h...
+      6130 function unduhWord(btn){                                                                                    
+      6167 function pastikanDocxGen(){                                                                                 
+      6169   function muat(ke){                                                                                        
+      6181 function wordGagal(){                                                                                       
+      6207 function _pngDariSvg(svg,w,h){                                                                              
+      6224 function pngGambarModul(dok){                                                                               
+      6248 function materiSetahunDok(p,dok){                                                                           
+      6262 function materiSudahDok(p){                                                                                 
+      6266 function _turunkanDocx(dok,p,nama,foto,gm){                                                                 
+      6348 function bantuBerkas(bytes,fn,materi){                                                                      
+      6355 function _fileBerkas(){                                                                                     
+      6359 function kirimBerkasEmail(btn){                                                                             
+      6366   fetch('/api/coba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'d...
+      6372 function kirimBerkasWa(){                                                                                   
+      6382 function kirimDocxServer(bytes,fn,materi){                                                                  
+      6396 function tandaiPdfWebview(){                                                                                
+      6403 function panelUnduhWv(fn){                                                                                  
+      6424 function aturBarLantai(){                                                                                   
+      6466 function tutupSiapUnduh(){var d=$('siapUnduh');if(d)d.remove();}                                            
+      6469 function berkasGratis(){return !(window._punyaPaket&&window._akunAdmin!==true);}                            
+      6472 function pasangWmCetak(){try{                                                                               
+      6491 function wordTerkunci(){return !!(GKLAIM&&GKLAIM.pdfSaja&&berkasGratis());}                                 
+      6496 function pasangPdfMelayang(){                                                                               
+      6511 var IKON_DOCX='<svg width="54" height="66" viewBox="0 0 54 66" aria-hidden="true" style="flex:0 0 auto"><...
+      6513 var BARIS_WORD_PAKET=[['Bisa diedit','—','✓'],['Watermark','ada','✓ bersih'],['Pertemuan','2','1–8'],['Ku...
+      6514 function keDaftarPaketWord(){                                                                               
+      6520 function paketDariWord(){                                                                                   
+      6527 function lembarWordPaket(){                                                                                 
+      6550 function lembarSiapUnduh(materi){                                                                           
+      6590 function jawabChatUnduh(lanjut){                                                                            
+      6621 function mesinUjiAdmin(){var e=window._akunAdmin===true&&document.getElementById('mesinUji');return e?e.v...
+      6622 function infoMesinAdmin(m){                                                                                 
+      6635 function sudahKlaim(){return !!(GKLAIM&&GKLAIM.p);}                                                         
+      6636 function tandaiUnduh(jenis){                                                                                
+      6640     fetch('/api/coba',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,            
+      6652 function pasangPromoPdf(){                                                                                  
+      6747 function pasPromoSelembar(d){                                                                               
+      6769 var _judulAsli=null;                                                                                        
+      6770 function judulCetak(){                                                                                      
+      6778 function judulPulih(){if(_judulAsli!==null){document.title=_judulAsli;_judulAsli=null;}}                    
+      6780 function unduhPdf(){if(!bolehUnduhModul())return;if(!pastikanJudulUnduh())return;if(!pastikanPaketUnduh(u...
+      6785 function selesaiUnduhPdf(){                                                                                 
+      6790 function bukaLembar(){                                                                                      
+      6803 function tahanTawaran(){                                                                                    
+      6827 function bukaTawaran(sumber){                                                                               
+      6860 var _buktiJanji=null;                                                                                       
+      6861 function muatBukti(){                                                                                       
+      6862   if(!_buktiJanji)_buktiJanji=fetch('/api/coba?bukti=1').then(function(r){return r.json();})                
+      6867 var HARI_ID=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];                                     
+      6868 var BULAN_ID=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];                     
+      6870 function hariBeli(tgl,kini){                                                                                
+      6875 function kartuPembeli(b,i,n){                                                                               
+      6885 function gayaNotifBeli(){                                                                                   
+      6909 function bawahNotifBeli(){                                                                                  
+      6922 var _notifBeli={jalan:false,selesai:false,tm:null};                                                         
+      6923 function hentikanNotifBeli(olehGuru){                                                                       
+      6928 function mulaiNotifBeli(tempat){                                                                            
+      6967 function jumlahGuru(){                                                                                      
+      6969   if(!window._janjiGuru)window._janjiGuru=fetch('/api/coba?guruCount=1',{cache:'no-store'})                 
+      6975 function kartuPercayaHtml(n,terang){                                                                        
+      6981 function barisPercaya(n){return '️ Dipercaya <b>'+Number(n).toLocaleString('id-ID')+' guru</b> dari selur...
+      6983 function pasangPercayaHarga(){                                                                              
+      6992 function sesudahTawaranTampil(el){                                                                          
+      7004 function pamerUpsell(){                                                                                     
+      7033       fetch('/api/akun',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({o...
+      7059 function klikPustaka(milik,i){                                                                              
+      7088 function dataFreeOffer(){                                                                                   
+      7113 function ajakAbsenUnduh(){                                                                                  
+      7135 function tutupFreeOffer(diam){                                                                              
+      7142 function pasangTimerFreeOffer(until){                                                                       
+      7145   function tick(){                                                                                          
+      7155 function aksiTutupFreeOffer(){tutupFreeOffer();}                                                            
+      7159 function kembaliDariFreeOffer(){                                                                            
+      7172 function lihatPaketDariFreeOffer(n){                                                                        
+      7180 function teksBayarTawaran(n){return 'BAYAR PAKET '+(n*10)+' MODUL — '+rpH(HARGA_PAKET[n])+' →';}            
+      7181 function pilihPaketTawaran(n,diam){                                                                         
+      7197 function bayarDariTawaran(dari){                                                                            
+      7212 function keHargaTawaran(dari){                                                                              
+      7218 function bukaBandingTawaran(b){                                                                             
+      7226 function contohLampiranTawaran(d,p){                                                                        
+      7236 function muatJumlahGuru(){                                                                                  
+      7238   function tampil(n){el.textContent=Number(n).toLocaleString('id-ID');}                                     
+      7240   fetch('/api/coba?guruCount=1',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();})....
+      7266 var BUKTI_MIN_GURU=500;                                                                                     
+      7267 function pasangBuktiHero(){                                                                                 
+      7315     fetch('/api/coba?guruCount=1',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();})  
+      7321   function angka(n){                                                                                        
+      7333 function kartuTestimoni(t){                                                                                 
+      7355 var TAMBAH_HAL_PREMIUM=18;                                                                                  
+      7356 var TT={W:112,H:158,AX:[.96,.06],AY:[-.22,.52],TEBAL:2.3,BASE:222,VW:358,VH:278};                           
+      7360 var TT_PEMBATAS=[                                                                                           
+      7368 var TT_BONUS=[                                                                                              
+      7375 var TT_NILAI_BONUS={3:150000,6:272000};                                                                     
+      7376 function ttEl(t,a,txt){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a)e.se...
+      7377 function ttAcak(i,s){var x=Math.sin(i*12.9898+s*78.233)*43758.5453;return x-Math.floor(x);}                 
+      7378 function ttJepit(x){return Math.max(0,Math.min(1,x));}                                                      
+      7379 function ttKeluar(x){x=ttJepit(x);return 1-Math.pow(1-x,3);}                                                
+      7380 function ttLembut(x){x=ttJepit(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}                              
+      7381 function ttKali(a,b){return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b...
+      7383 function ttMatriksAtas(ox,tinggi){                                                                          
+      7389 function hitungHalamanModul(){                                                                              
+      7399 function sampulContohModul(){                                                                               
+      7424 function salinSampulModul(){                                                                                
+      7435 function ttTumpukan(g,ox,n,prem,pembatas,biji,adaSampul,judul){                                             
+      7440   function lembar(i,yPos,masuk,atas){                                                                       
+      7471 function ttGambar(pg,s){                                                                                    
+      7532 function ttAnimasi(pg,s){                                                                                   
+      7536   function langkah(ts){                                                                                     
+      7546 function ttPilih(n,diam){                                                                                   
+      7585 function ttBelumPilih(el){                                                                                  
+      7595 function ttSaklar(b){trk('cta',{k:'tumpukbonus',paket:b});ttPilih(b,true);return false;}                    
+      7596 function ttNaik(){trk('cta',{k:'tumpuknaik'});ttPilih(6,true);return false;}                                
+      7597 function bukaTawaranTumpuk(){                                                                               
+      7700 function ttGulirTurun(b){                                                                                   
+      7706 function bukaFreeOffer(){                                                                                   
+      7818   function stickyState(){if(!sticky||!main)return;var r=main.getBoundingClientRect(),sr=sc.getBoundingCli...
+      7827   function pasang(){                                                                                        
+      7845 function salinRef(){                                                                                        
+      7853 function pesanRef(){                                                                                        
+      7859 function salinPesanRef(){                                                                                   
+      7866 function ajakWA(){                                                                                          
+      7874 function tutupAffiliateOffer(diam){                                                                         
+      7883 function salinAffiliateLink(){                                                                              
+      7887 function salinAffiliatePesan(){                                                                             
+      7906 var BONUS_PAKET = {                                                                                         
+      7912 function bonusBerikut(slot){                                                                                
+      7924 function kartuKuotaPasca(q){                                                                                
+      7941 var RESEP_POSTER_AKTIF=true;                                                                                
+      7942 function resepBoleh(){return window._akunAdmin===true||(RESEP_POSTER_AKTIF&&window._punyaPaket===true);}    
+      7943 function dataResep(){                                                                                       
+      7950 function pasangKartuResep(){                                                                                
+      7963 function kartuResepPasca(){                                                                                 
+      7972 function atpBoleh(){return window._akunAdmin===true||window._punyaPaket===true;}                            
+      7973 function atpUrlApp(){                                                                                       
+      7981 function pasangKartuAtp(){                                                                                  
+      7996 function kartuPptPasca(){                                                                                   
+      8009 function kartuBonusPasca(alatHtml){                                                                         
+      8022 function bonusPascaBuka(jenis,el){                                                                          
+      8043 function kartuAtpPasca(){                                                                                   
+      8056 function pptBoleh(){return window._akunAdmin===true||window._punyaPaket===true;}                            
+      8057 function muatJs(src,uji){                                                                                   
+      8066 function pptData(){                                                                                         
+      8084 function bintangPro(w){return '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" style="...
+      8088 function jalankanPpt(S,isiEl,layar,titik,tanda,warna,onLihat){                                              
+      8090   function skala(){var w=layar.clientWidth||320;isiEl.style.transform='scale('+(w/1280)+')';}               
+      8091   function tampil(){                                                                                        
+      8116 function layarPptHtml(id,pro){                                                                              
+      8129 var BAGIAN_SU=[['kegiatan','Kegiatan pembelajaran'],['lkpd','LKPD'],['soal','Soal & asesmen'],['bahan','B...
+      8130 function kunciPb(p){p=p||{};return [p.jenjang,p.mapel,p.kelas,p.semester,p.materi].map(function(v){return...
+      8131 function catatInfoPb(p,info){if(info&&typeof info==='object')window._infoPb={k:kunciPb(p),ada:!!info.ada,...
+      8132 function infoPbKini(){var R=window._lastR,I=window._infoPb;return (R&&I&&I.k===kunciPb(R.p))?I:null;}       
+      8133 function versiQ(){return window._versiModul==='asli'?'&versi=asli':'';}                                     
+      8134 function dokTampil(){var R=window._lastR;if(!R)return null;return (window._penuhMode&&GKLAIM&&GKLAIM.dok)...
+      8135 function pertTampil(){var d=dokTampil();return d&&Array.isArray(d.kegiatan)&&d.kegiatan.length?d.kegiatan...
+      8139 var SUSUN_ULANG_AKTIF=false;                                                                                
+      8140 function pasangKartuSusunUlang(){                                                                           
+      8164 function gantiVersiModul(v){                                                                                
+      8170 function ringkasIdentitasSu(){                                                                              
+      8175 function bukaSusunUlang(){                                                                                  
+      8198 function tutupSusunUlang(){if(window._suJalan)return;var w=$('suLembar');if(w)w.remove();}                  
+      8199 function pilihBagianSu(el){                                                                                 
+      8206 function bagianSuDipilih(){var a=[],semua=document.querySelectorAll('#suChip .su-chip');for(var i=0;i<sem...
+      8207 function cekSusunUlang(){                                                                                   
+      8213 function kirimSusunUlang(){                                                                                 
+      8248 function pasangKartuPpt(){                                                                                  
+      8338 function keKartuPpt(){                                                                                      
+      8348 function _jpgDariSvg(svg){                                                                                  
+      8364 function _gambarPpt(src,g){                                                                                 
+      8380 function namaBerkasPpt(p,ke){                                                                               
+      8384 function unduhPpt(ke,btn){                                                                                  
+      8415 function kirimPptxServer(b64,fn,materi){                                                                    
+      8424 function salinResep(i,btn){                                                                                 
+      8436 function resepSesudahSalin(){                                                                               
+      8450 function pilihResep(i){                                                                                     
+      8459 function bukaResepPoster(dari,awal){                                                                        
+      8526 function kartuPerangkatPasca(){                                                                             
+      8554 function tambahPaketPasca(k){                                                                               
+      8570 function kodeAffiliate(){                                                                                   
+      8578 function linkAffiliate(){                                                                                   
+      8583 function konteksViral(){                                                                                    
+      8594 var KATA_VIRAL=[                                                                                            
+      8628 var PLAT_VIRAL=[                                                                                            
+      8637 var IKON_VIRAL={"wa":"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-...
+      8638 function ikonViral(k){                                                                                      
+      8642 var PETUNJUK_VIRAL={                                                                                        
+      8652 var PETUNJUK_GAMBAR={                                                                                       
+      8659 var VIRAL={pil:0,berkas:null};                                                                              
+      8663 function urlGambarViral(){                                                                                  
+      8667 function unduhGambarViral(){                                                                                
+      8671 function teksViral(){                                                                                       
+      8676 function isiTeksViral(){                                                                                    
+      8682 function pilihKataViral(i){VIRAL.pil=i;isiTeksViral();trk('cta',{k:'viralpilih',g:KATA_VIRAL[i].id});}      
+      8683 function salinViral(t){                                                                                     
+      8687 var _tmViral;                                                                                               
+      8688 function toastViral(h){var t=$('vrToast');if(!t)return;t.innerHTML='\u2713 '+h;t.className='vr-toast on';...
+      8689 function kirimViral(plat){                                                                                  
+      8719 function salinLinkViral(){                                                                                  
+      8723 function tutupSebarViral(){var e=$('vrSheet');if(e)e.remove();var o=$('vrLatar');if(o)o.remove();}          
+      8724 function bukaSebarViral(plat){                                                                              
+      8749     fetch(gu).then(function(r){if(!r.ok)throw new Error('gambar');return r.blob();})                        
+      8754 function thumbSampulViral(){                                                                                
+      8771 function kartuViral(inf){                                                                                   
+      8795 function renderAffiliateOffer(inf){                                                                         
+      8832 function pratinjauTawaranPembeli(){                                                                         
+      8848     fetch('/api/coba?refinfo=1&kuota=1&email='+encodeURIComponent(GAKUN.email)+'&gtok='+encodeURIComponen...
+      8852 function bukaAffiliateOffer(){                                                                              
+      8860     fetch('/api/coba?refinfo=1&kuota=1&email='+encodeURIComponent(GAKUN.email)+'&gtok='+encodeURIComponen...
+      8876 function modulBerikut(){                                                                                    
+      8882 function selesaiUnduhWord(){                                                                                
+      8886 function _papanRef(inf,kecil){                                                                              
+      8895 function renderAjakTeman(mode){                                                                             
+      8971   fetch('/api/coba?refinfo=1&email='+encodeURIComponent(GAKUN.email)+'&gtok='+encodeURIComponent(GAKUN.to...
+      8980   fetch('/api/coba?refinfo=1&email='+encodeURIComponent(GAKUN.email)+'&gtok='+encodeURIComponent(GAKUN.tok))
+      9003 function bukaTawaranHabis(alasan,pesan){                                                                    
+      9042 function papanMateri(){                                                                                     
+      9072 function renderCabang(){                                                                                    
+      9079 function tutupTawaranFokus(){                                                                               
+      9086 function pilihJalan(jalan,diam){                                                                            
+      9204 function kembaliKeModul(){                                                                                  
+      9222 function catatMintaBelum(){                                                                                 
+      9226 function judulTampil(){                                                                                     
+      9230 function mintaBeda(judul){                                                                                  
+      9234 function judulUnduhPendek(){                                                                                
+      9240 function pasangPitaLama(){                                                                                  
+      9259 function pastikanJudulUnduh(){                                                                              
+      9272 function jatahBlok(alasan,pesan){                                                                           
+      9326 var LEBAR_ZOOM=1190;                                                                                        
+      9327 function teksDiperbesar(){                                                                                  
+      9337 function ukurKertas(){                                                                                      
+      9367 function buatLanjutan(k){                                                                                   
+      9382 function sisipAwal(dok,el){                                                                                 
+      9389 function judulYatim(el){                                                                                    
+      9405 function kepalaTabel(t){                                                                                    
+      9409 function satukanTabelKembar(){                                                                              
+      9426 function belahTabel(k,tb,dokLanjut,target){                                                                 
+      9439 function isiKertas(k){                                                                                      
+      9444   function dokL(){if(!lanjut)lanjut=buatLanjutan(k);return lanjut.querySelector('.dok');}                   
+      9472 function bolehRapat(k){return !!(k&&k.classList&&k.classList.contains('kertas'))&&!/sampul|kunci|qhal/.te...
+      9473 function rapatkanKertas(){                                                                                  
+      9513 function paginasiA4(){                                                                                      
+      9578 function seoLipat(){                                                                                        
+      9605 function seoBuka(){                                                                                         
+      9614 function seoSambut(mp,k,mt,sem){                                                                            
+      9660 function seoPrefill(){                                                                                      
+      9756 function kilatBoleh(q,terisi,mt){                                                                           
+      9759 function kilatSampulHtml(materi){                                                                           
+      9768 function kilatPasang(mp,k,mt,sem){                                                                          
+      9858 var BRG_SEO_UJI=false;                                                                                      
+      9859 function brgSeoVarian(){                                                                                    
+      9866 function brgBuktiIsi(){                                                                                     
+      9875 function kedipWajib(){                                                                                      
+      9886 function rapiPasang(mp,k,mt,sem){                                                                           
+      9938 function rapiSegar(){                                                                                       
+      9947 function rapiGanti(){trk('cta',{k:'rapiganti'});try{seoBuka();}catch(e){}return false;}                     
+      9948 function kilatEmailSah(){                                                                                   
+      9952 function kilatSegar(){                                                                                      
+      9969 function kilatSimpanAkun(){                                                                                 
+      9978 function kilatRingkasCek(){                                                                                 
+      9990 function kilatUbah(){document.body.classList.remove('kilat-siap');trk('cta',{k:'kilatubah'});return false;} 
+      9991 function kilatGanti(){trk('cta',{k:'kilatganti'});try{seoBuka();}catch(e){}return false;}                   
+      9992 function kilatGantiEmail(){                                                                                 
+      9998 function kilatSiapIsi(nama){                                                                                
+     10004 function logoSrc(muh,mad){                                                                                  
+     10008 var LOGO_UP=(function(){try{return localStorage.getItem('logoSek')||'';}catch(e){return '';}})();           
+     10009 var YAYASAN=(function(){try{return localStorage.getItem('yysSek')||'';}catch(e){return '';}})();            
+     10010 var _yysT=null;                                                                                             
+     10011 function simpanYayasan(){                                                                                   
+     10016 function logoAkhir(muh,mad){                                                                                
+     10029 function muatLogo(inp){                                                                                     
+     10052 function simpanLogoAkun(logo){                                                                              
+     10055   fetch('/api/akun',{method:'POST',headers:{'Content-Type':'application/json'},                             
+     10061 function hapusLogo(){                                                                                       
+     10068 function tampilLogoPrev(){                                                                                  
+     10077 function logoKotak(src){return /logo-(nu|maarif)\.png$/.test(src||'');}                                     
+     10078 function logoSampul(muh,mad){                                                                               
+     10085 function pilihModeKop(pakai){                                                                               
+     10102 function sinkronModeKop(){                                                                                  
+     10112 var _pernahKetuk=false;                                                                                     
+     10114 function entriHasil(lapis){                                                                                 
+     10123 function tampilModulJadi(on){                                                                               
+     10128 function bukaModulJadi(){                                                                                   
+     10132 function render(j,p,nama){                                                                                  
+     10436     return '<button type="button" data-g="'+g+'" onclick="gantiGaya(\''+g+'\')"><span class="gsth">'+samp...
+     10761       function langkah(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/800);                                
+     10903 function terapkanProfilAkun(pr){                                                                            
+     10935   return fetch('/api/akun',{method:'POST',headers:{'Content-Type':'application/json'},                      
+     11028 function unduhOtomatisJembatan(){                                                                           
+     11178 function tutupLapisan(){                                                                                    
+
+
